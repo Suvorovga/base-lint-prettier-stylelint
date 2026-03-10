@@ -1,0 +1,78 @@
+.checkbox {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.label {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 28px;
+    line-height: 20px;
+    transition: color ease-in-out;
+    cursor: pointer;
+    user-select: none;
+}
+
+.label:hover {
+    background-color: var(--primary-checkbox-hover-color);
+}
+
+.label::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    background: var(--background);
+    border: 2px solid var(--secondary-checkbox-color);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    transform: translateY(-50%);
+    content: "";
+}
+
+.label::after {
+    position: absolute;
+    top: 50%;
+    left: 9px;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-checkbox-color);
+    border-radius: 2px;
+    opacity: 0;
+    transition: all 0.2s ease;
+    transform: translate(-50%, -50%) scale(0);
+    content: "";
+}
+
+.checkbox:checked + .label::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.checkbox:checked + .label::before {
+    border-color: var(--primary-checkbox-color);
+}
+
+.checkbox:focus + .label::before {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary-focus-color);
+}
+
+.checkbox:disabled + .label {
+    cursor: not-allowed;
+}
+
+.checkbox:disabled + .label::before {
+    background-color: var(--disabled-checkbox-color);
+    border-color: var(--disabled-checkbox-border-color);
+}
+
+.checkbox:disabled:checked + .label::after {
+    background-color: var(--disabled-checkbox-border-color);
+}
