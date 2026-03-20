@@ -1,0 +1,1 @@
+export { LogoIPP } from './LogoIPP';

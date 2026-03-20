@@ -1,0 +1,83 @@
+.thanks__section {
+    max-width: 1200px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.thanks__title__container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.thanks__helper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.title {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 48px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.thanks__shema__container {
+    display: flex;
+    justify-content: space-around;
+}
+
+.button__section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero__description {
+    color: #595959;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.hero__description_2 {
+    text-align: end;
+}
+
+.hero__description__title {
+    color: var(--primary-color);
+    font-size: 38px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+@media (width <=1280px) {
+    .thanks__button {
+        font-size: 14px;
+    }
+}
+
+@media (width <=768px) {
+    .thanks__title__container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .thanks__description {
+        text-align: center;
+    }
+
+    .thanks__shema__container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (width <=480px) {
+}

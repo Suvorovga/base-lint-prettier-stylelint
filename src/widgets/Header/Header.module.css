@@ -1,3 +1,10 @@
+.header__home {
+    position: absolute;
+    left: 50%;
+    z-index: var(--z-index-higher);
+    transform: translateX(-50%);
+}
+
 .header__container {
     padding: 24px;
 }
@@ -40,22 +47,64 @@
     border-bottom: 2px solid var(--primary-color);
 }
 
-.header__navList {
+.header__nav__list {
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 36px;
 }
 
-.header__navlist_adaptive {
+.header__nav__list_adaptive {
     flex-direction: column;
     align-items: center;
 }
 
-.header__navlist_home {
+.header__nav__list_home {
     color: white;
 }
 
-.header__navItem {
+.header__nav__item {
+    position: relative;
+    transition: all 0.3s ease-in-out;
     cursor: pointer;
+}
+
+.header__nav__item::before {
+    position: absolute;
+    bottom: -3px;
+    width: 100%;
+    height: 3px;
+    transition: all 0.3s ease-in-out;
+    content: "";
+    border-bottom: 2px solid var(--primary-color);
+    scale: 0;
+}
+
+@media (hover: hover) {
+    .header__nav__item:hover::before {
+        scale: 1;
+    }
+}
+
+.header__nav__item_active::before {
+    position: absolute;
+    bottom: -3px;
+    width: 100%;
+    height: 3px;
+    transition: all 0.3s ease-in-out;
+    content: "";
+    border-bottom: 2px solid var(--primary-color);
+    scale: 1;
+}
+
+.header__nav__list_adaptive .header__nav__item::before,
+.header__nav__list_adaptive .header__nav__item_active::before {
+    border-bottom: 1px solid white;
+}
+
+.header__nav__list_home .header__nav__item::before,
+.header__nav__list_home .header__nav__item_active::before {
+    border-bottom: 2px solid white;
 }
 
 .header__close__button {
@@ -69,13 +118,39 @@
     cursor: pointer;
 }
 
-@media (width <= 1280px) {
+.header__menu__button_home {
+    color: white;
+}
+
+.privacy__container {
+    position: absolute;
+    bottom: 24px;
+    display: flex;
+    max-width: 342px;
+    padding: 0 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.privacy__link {
+    font-size: 10px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.privacy__link:hover {
+    text-decoration: underline;
+}
+
+@media (width <=1280px) {
     .header__container {
         padding: 12px;
     }
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
     .header__container {
         padding: 24px;
     }

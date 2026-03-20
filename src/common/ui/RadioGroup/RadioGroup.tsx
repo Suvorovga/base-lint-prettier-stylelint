@@ -3,6 +3,7 @@ import { type ChangeEvent, Children, cloneElement, isValidElement } from 'react'
 import { RadioButton } from './RadioButton/RadioButton';
 import type { RadioButtonProps } from './RadioButton/RadioButton.interface';
 import type { RadioGroupProps } from './RadioGroup.interface';
+import styles from './RadioGroup.module.css';
 
 export const RadioGroup = ({ name, value, onChange, children }: RadioGroupProps) => {
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -21,5 +22,5 @@ export const RadioGroup = ({ name, value, onChange, children }: RadioGroupProps)
         return child;
     });
 
-    return <div>{radioButtons}</div>;
+    return <div className={styles.radio__group}>{radioButtons}</div>;
 };

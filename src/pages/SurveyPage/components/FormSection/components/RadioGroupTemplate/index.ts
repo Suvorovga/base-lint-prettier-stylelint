@@ -1,0 +1,1 @@
+export { RadioGroupTemplate } from './RadioGroupTemplate';

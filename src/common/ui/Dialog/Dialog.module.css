@@ -1,0 +1,198 @@
+.dialog__overlay {
+    position: fixed;
+    z-index: 10000;
+    background-color: rgb(0 0 0 / 30%);
+    animation: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    inset: 0;
+    backdrop-filter: blur(10px);
+}
+
+.dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 100000;
+    overflow-y: auto;
+    width: clamp(300px, 80vw, 800px);
+    min-width: 650px;
+    min-height: 0;
+    max-height: 90vh;
+    padding: 24px;
+    padding-top: 0;
+    background-color: var(--background);
+    border-radius: 10px;
+    animation: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate(-50%, -50%);
+}
+
+.dialog__header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-highest);
+    display: flex;
+    width: 100%;
+    padding-top: 24px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--background);
+}
+
+.dialog__title {
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 900;
+}
+
+.dialog__close {
+    margin-left: auto;
+    padding: 4px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.dialog__close * {
+    stroke: currentcolor;
+}
+
+.dialog__content {
+    width: 100%;
+    margin-top: 24px;
+}
+
+@keyframes overlayShow {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes contentShow {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Адаптив для планшетов */
+@media (width <=1280px) {
+    .dialog {
+        width: 90vw;
+        min-width: 400px;
+        padding: 20px;
+        padding-top: 0;
+    }
+
+    .dialog__header {
+        padding-top: 20px;
+    }
+
+    .dialog__title {
+        font-size: 18px;
+    }
+
+    .dialog__content {
+        margin-top: 20px;
+    }
+}
+
+/* Адаптив для планшетов */
+@media (width <=768px) {
+    .dialog {
+        width: 95vw;
+        min-width: 320px;
+        max-height: 95vh;
+        padding: 16px;
+        padding-top: 0;
+    }
+
+    .dialog__header {
+        padding-top: 16px;
+    }
+
+    .dialog__title {
+        font-size: 16px;
+    }
+
+    .dialog__content {
+        margin-top: 16px;
+    }
+}
+
+/* Адаптив для мобильных устройств */
+@media (width <=480px) {
+    .dialog {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-width: auto;
+        height: 100dvh;
+        max-height: 100dvh;
+        padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+        padding-top: 0;
+        border-radius: 0;
+        animation: mobileContentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+        transform: none;
+    }
+
+    .dialog__overlay {
+        backdrop-filter: blur(5px);
+    }
+
+    .dialog__header {
+        position: sticky;
+        top: 0;
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+
+    .dialog__title {
+        padding-left: env(safe-area-inset-left);
+        font-size: 16px;
+    }
+
+    .dialog__close {
+        padding-right: env(safe-area-inset-right);
+    }
+
+    .dialog__content {
+        overflow-y: auto;
+        height: calc(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        margin-top: 12px;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Отдельная анимация для мобильной версии */
+@keyframes mobileContentShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Поддержка старых браузеров без dvh */
+@supports not (height: 100dvh) {
+    @media (width <=480px) {
+        .dialog {
+            height: 100vh;
+            max-height: 100vh;
+        }
+
+        .dialog__content {
+            height: calc(100vh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        }
+    }
+}

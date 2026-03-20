@@ -1,0 +1,1 @@
+export { ThanksSectionSurvey } from './ThanksSectionSurvey';

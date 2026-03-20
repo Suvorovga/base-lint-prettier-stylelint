@@ -1,0 +1,104 @@
+.slider__wrapper {
+    width: 100%;
+}
+
+.slider {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 12px;
+    align-items: center;
+    user-select: none;
+    touch-action: none;
+}
+
+.slider__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--slider-background-color);
+    border-radius: 10px;
+}
+
+.slider__track[data-disabled] {
+    box-shadow: none;
+}
+
+.slider__dot {
+    width: 2px;
+    height: 10px;
+    background-color: transparent;
+    border-radius: 50%;
+    transition: background-color 150ms;
+}
+
+.slider:not(.slider[data-disabled]):hover .slider__dot:not(:first-child) {
+    background-color: rgb(0 0 0 / 20%);
+}
+
+.slider:not(.slider[data-disabled]):hover .slider__dot:last-child {
+    background-color: transparent;
+}
+
+.slider__thumb {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: var(--slider-thumb-color);
+    border-radius: 50%;
+    outline: none;
+    box-shadow: 0 0 10px 5px rgb(0 0 0 / 15%);
+    transition: all 150ms;
+}
+
+.slider__thumb:focus {
+    box-shadow: 0 0 0 3px var(--primary-focus-color);
+}
+
+.slider__thumb:not(.slider[data-disabled]) .slider__thumb {
+    cursor: pointer;
+}
+
+.range__thumb:focus {
+    outline: 1px solid var(--black-color);
+}
+
+.slider__thumb--secondary {
+    background-color: var(--secondary-color);
+}
+
+.thumb__value {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    padding: 4px 8px;
+    color: white;
+    font-size: 14px;
+    background-color: var(--slider-tooltip-color);
+    border-radius: 6px;
+    opacity: 0;
+    transition: all 100ms;
+    transform: translate(-50%, 5px);
+    filter: drop-shadow(0 0 2px rgb(0 0 0 / 15%));
+}
+
+.thumb__value::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    content: "";
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--slider-tooltip-color);
+}
+
+.slider:not(.slider[data-disabled]):hover .thumb__value {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

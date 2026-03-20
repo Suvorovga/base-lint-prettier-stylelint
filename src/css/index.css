@@ -24,6 +24,13 @@ section {
     display: block;
 }
 
+html {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
 /* Body */
 body {
     overflow-x: hidden;
@@ -164,15 +171,22 @@ address {
 
 :root {
     --primary-color: #17aaab;
+    --secondary-color: #595959;
+    --danger-color: #f97272;
     --background: white;
 
     /* Кнопки */
     --primary-button-color: #ff6464;
     --primary-button-hover-color: #fa5353;
     --primary-button-active-color: #f97272;
+    --disabled-button-color: #a0a0a0;
 
     /* Фокус компонентов */
     --primary-focus-color: rgb(0 123 255 / 25%);
+
+    /* form */
+    --background-form: #fafbfc;
+    --border-form: #eaebed;
 
     /* Селекты и чекбоксы */
     --primary-checkbox-color: #007bff;
@@ -180,6 +194,20 @@ address {
     --secondary-checkbox-color: #ccc;
     --disabled-checkbox-color: #f5f5f5;
     --disabled-checkbox-border-color: #ddd;
+
+    /* input */
+
+    --primary-input-border-color: #ccc;
+    --disabled-input-color: #ddd;
+
+    /* slider */
+    --primary-slider-color: #007bff;
+    --slider-background-color: #d1d5db;
+    --slider-thumb-color: #fff;
+    --slider-tooltip-color: #10b981;
+
+    /* select */
+    --border-select-color: #d1d5db;
 
     /* z-index */
     --z-index-above: 10;

@@ -41,6 +41,7 @@ export default tseslint.config(
             'simple-import-sort/imports': 'error',
             'simple-import-sort/exports': 'error',
             'unused-imports/no-unused-imports': 'error',
+            'react-hooks/set-state-in-effect': 'off',
             '@typescript-eslint/no-unused-vars': [
                 'warn',
                 {
@@ -48,8 +49,6 @@ export default tseslint.config(
                     varsIgnorePattern: '^_',
                 },
             ],
-            // Prettier правила
-            'prettier/prettier': ['error', {}, { usePrettierrc: true }],
         },
     },
     prettier

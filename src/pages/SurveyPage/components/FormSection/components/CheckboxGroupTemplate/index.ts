@@ -1,0 +1,1 @@
+export { CheckboxGroupTemplate } from './CheckboxGroupTemplate';

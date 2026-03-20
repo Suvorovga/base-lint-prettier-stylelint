@@ -3,12 +3,15 @@ import '@app/css/index.css';
 
 import { BrowserRouter } from 'react-router-dom';
 
-import { Router } from './router';
+import { RootProvider } from './app/providers/RootProvider';
+import { Router } from './app/router';
 
 export const App = () => {
     return (
-        <BrowserRouter>
-            <Router />
-        </BrowserRouter>
+        <RootProvider>
+            <BrowserRouter>
+                <Router />
+            </BrowserRouter>
+        </RootProvider>
     );
 };

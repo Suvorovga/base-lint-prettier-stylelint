@@ -25,6 +25,18 @@
     box-shadow: 0 0 0 3px var(--primary-focus-color);
 }
 
+.button:disabled {
+    background-color: var(--disabled-button-color);
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.button:disabled:hover {
+    background-color: var(--disabled-button-color);
+    transform: none;
+}
+
 @media (width <=1280px) {
     .button {
         padding: 8px 24px;

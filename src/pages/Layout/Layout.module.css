@@ -1,0 +1,22 @@
+.arrow__button {
+    position: fixed;
+    right: -100px;
+    bottom: 24px;
+    z-index: var(--z-index-higher);
+    display: flex;
+    padding: 12px 7px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    border: 1px solid white;
+    border-radius: 6px;
+    transition: all 0.5s ease-in-out;
+}
+
+.arrow__button:hover {
+    transform: scale(1.1);
+}
+
+.arrow__button__active {
+    right: 24px;
+}

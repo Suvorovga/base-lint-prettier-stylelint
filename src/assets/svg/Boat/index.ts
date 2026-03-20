@@ -1,0 +1,1 @@
+export { Boat } from './Boat';

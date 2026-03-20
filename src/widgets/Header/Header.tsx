@@ -1,15 +1,17 @@
-import { LogoIcon, SvgSprite } from '@app/assets/svg';
-import { useLockBodyScroll, useWindowSize } from '@app/common';
-import { routerUrls } from '@app/router/constants/router.urls';
+import { routerUrls } from '@app/app/router/constants/router.urls';
+import { CloseIconWhite, LogoIcon } from '@app/assets/svg';
+import { PRIVACY_CONSTANTS, useLockBodyScroll, useScrollToElement, useWindowSize } from '@app/common';
 import clsx from 'clsx';
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 import styles from './Header.module.css';
 
 export const Header = () => {
     const pathName = useLocation().pathname;
+    const navigate = useNavigate();
     const isHomePage = pathName === '/';
+    const { scrollToElement } = useScrollToElement();
 
     const { width } = useWindowSize();
     const isWidthLess768 = width <= 768;
@@ -21,8 +23,44 @@ export const Header = () => {
         setIsMenuOpen(false);
     };
 
+    const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string): void => {
+        e.preventDefault();
+
+        if (isWidthLess768) {
+            onCloseMenu();
+
+            setTimeout(() => {
+                if (sectionId === 'footer') {
+                    scrollToElement(sectionId);
+                } else {
+                    if (isHomePage) {
+                        scrollToElement(sectionId);
+                    } else {
+                        navigate(routerUrls.getHomePageUrl(), {
+                            state: { scrollTo: sectionId },
+                        });
+                    }
+                }
+            }, 300);
+        } else {
+            onCloseMenu();
+
+            if (sectionId === 'footer') {
+                scrollToElement(sectionId);
+            } else {
+                if (isHomePage) {
+                    scrollToElement(sectionId);
+                } else {
+                    navigate(routerUrls.getHomePageUrl(), {
+                        state: { scrollTo: sectionId },
+                    });
+                }
+            }
+        }
+    };
+
     return (
-        <header className={clsx('container', styles.header)}>
+        <header className={clsx('container', styles.header, isHomePage && styles.header__home)}>
             <div
                 className={clsx(
                     styles.header__container,
@@ -31,7 +69,10 @@ export const Header = () => {
                 )}
             >
                 {isWidthLess768 && (
-                    <button className={styles.header__menu__button} onClick={() => setIsMenuOpen(true)}>
+                    <button
+                        className={clsx(styles.header__menu__button, isHomePage && styles.header__menu__button_home)}
+                        onClick={() => setIsMenuOpen(true)}
+                    >
                         меню
                     </button>
                 )}
@@ -43,11 +84,7 @@ export const Header = () => {
                     )}
                 >
                     {isWidthLess768 && (
-                        <SvgSprite
-                            className={styles.header__close__button}
-                            name="close-icon-white"
-                            onClick={onCloseMenu}
-                        />
+                        <CloseIconWhite className={styles.header__close__button} onClick={onCloseMenu} />
                     )}
 
                     <NavLink onClick={onCloseMenu} to={routerUrls.getHomePageUrl()}>
@@ -57,25 +94,76 @@ export const Header = () => {
                     <nav>
                         <ul
                             className={clsx(
-                                styles.header__navList,
-                                isHomePage && !isWidthLess768 && styles.header__navlist_home,
-                                isWidthLess768 && styles.header__navlist_adaptive
+                                styles.header__nav__list,
+                                isHomePage && !isWidthLess768 && styles.header__nav__list_home,
+                                isWidthLess768 && styles.header__nav__list_adaptive
                             )}
                         >
-                            <li onClick={onCloseMenu} className={styles.header__navItem}>
-                                <button>о нас</button>
+                            <li onClick={onCloseMenu}>
+                                <NavLink
+                                    className={({ isActive }) =>
+                                        clsx(styles.header__nav__item, isActive && styles.header__nav__item_active)
+                                    }
+                                    to={routerUrls.getHomePageUrl()}
+                                >
+                                    главная
+                                </NavLink>
                             </li>
-                            <li onClick={onCloseMenu} className={styles.header__navItem}>
-                                <NavLink to={routerUrls.getIdeaMapPageUrl()}>карта идей</NavLink>
+
+                            <li onClick={onCloseMenu}>
+                                <NavLink
+                                    onClick={(e) => scrollToSection(e, 'about')}
+                                    to={'#'}
+                                    className={styles.header__nav__item}
+                                >
+                                    о нас
+                                </NavLink>
                             </li>
-                            <li onClick={onCloseMenu} className={styles.header__navItem}>
-                                <NavLink to={routerUrls.getSurvayPageUrl()}>опрос</NavLink>
+
+                            <li onClick={onCloseMenu}>
+                                <NavLink
+                                    className={({ isActive }) =>
+                                        clsx(styles.header__nav__item, isActive && styles.header__nav__item_active)
+                                    }
+                                    to={routerUrls.getIdeaMapPageUrl()}
+                                >
+                                    карта идей
+                                </NavLink>
                             </li>
-                            <li onClick={onCloseMenu} className={styles.header__navItem}>
-                                <button>контакты</button>
+
+                            <li onClick={onCloseMenu}>
+                                <NavLink
+                                    className={({ isActive }) =>
+                                        clsx(styles.header__nav__item, isActive && styles.header__nav__item_active)
+                                    }
+                                    to={routerUrls.getSurvayPageUrl()}
+                                >
+                                    опрос
+                                </NavLink>
+                            </li>
+
+                            <li onClick={onCloseMenu}>
+                                <NavLink
+                                    onClick={(e) => scrollToSection(e, 'footer')}
+                                    to={'#'}
+                                    className={styles.header__nav__item}
+                                >
+                                    контакты
+                                </NavLink>
                             </li>
                         </ul>
                     </nav>
+
+                    {isWidthLess768 && (
+                        <div className={styles.privacy__container}>
+                            <NavLink className={styles.privacy__link} to={PRIVACY_CONSTANTS.ipp.link}>
+                                {PRIVACY_CONSTANTS.ipp.text}
+                            </NavLink>
+                            <NavLink className={styles.privacy__link} to={PRIVACY_CONSTANTS.website.link}>
+                                {PRIVACY_CONSTANTS.website.text}
+                            </NavLink>
+                        </div>
+                    )}
                 </div>
             </div>
         </header>

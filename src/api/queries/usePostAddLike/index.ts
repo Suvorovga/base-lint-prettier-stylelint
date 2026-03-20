@@ -1,0 +1,1 @@
+export { usePostAddLike } from './usePostAddLike';

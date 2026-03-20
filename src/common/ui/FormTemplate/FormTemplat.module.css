@@ -1,0 +1,56 @@
+.form__template__container {
+    overflow: hidden;
+    padding-top: 12px;
+    border: 1px solid var(--border-form);
+    border-radius: 5px;
+    box-shadow: 0 0 15px 4px #e6e7e9;
+}
+
+.form__template__title_section {
+    padding: 12px 18px;
+    background-color: var(--background-form);
+    border-bottom: 1px solid var(--border-form);
+}
+
+.form__template__title {
+    font-weight: 700;
+}
+
+.form__template__child_section {
+    padding: 24px 18px;
+    background-color: white;
+}
+
+.form__template__description {
+    margin-bottom: 12px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.form__template__error {
+    color: var(--danger-color);
+}
+
+.form__template__container__error {
+    background-color: var(--danger-color);
+    animation: errorAnimation 0.2s ease-in-out;
+    transform: scale(1);
+}
+
+.form__template__title_section__error {
+    background-color: var(--danger-color);
+}
+
+@keyframes errorAnimation {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.01);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

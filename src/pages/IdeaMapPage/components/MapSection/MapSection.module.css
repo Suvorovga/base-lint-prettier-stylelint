@@ -1,0 +1,42 @@
+.map__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ideas__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+}
+
+.ideas__title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.ideas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 24px;
+}
+
+.idea__container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.idea__container:hover {
+    transform: scale(1.05);
+}
+
+.idea__circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}

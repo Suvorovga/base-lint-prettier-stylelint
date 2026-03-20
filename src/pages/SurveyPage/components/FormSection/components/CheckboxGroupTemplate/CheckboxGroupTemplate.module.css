@@ -1,0 +1,11 @@
+.checkbox__group {
+    display: flex;
+    margin-top: 16px;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.other__input {
+    margin-top: 12px;
+    margin-left: 24px;
+}

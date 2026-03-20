@@ -1,0 +1,17 @@
+.idea__container {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.button__section {
+    display: flex;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.link {
+    color: var(--primary-color);
+    text-decoration: underline;
+}

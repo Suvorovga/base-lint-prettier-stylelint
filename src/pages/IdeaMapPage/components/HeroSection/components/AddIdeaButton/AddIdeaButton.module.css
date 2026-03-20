@@ -1,0 +1,21 @@
+.hero__button {
+    font-weight: 700;
+}
+
+@media (width <=1280px) {
+    .hero__button {
+        font-size: 14px;
+    }
+}
+
+@media (width <=768px) {
+    .hero__button {
+        font-size: 12px;
+    }
+}
+
+@media (width <=480px) {
+    .hero__button {
+        font-size: 12px;
+    }
+}

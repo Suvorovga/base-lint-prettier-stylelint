@@ -1,0 +1,24 @@
+.boat_on_wave__container {
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-1000px);
+}
+
+.boat {
+    transform: translateX(1175px);
+}
+
+.boat__container {
+    animation: boat 3s ease-in-out infinite;
+}
+
+@keyframes boat {
+    0%,
+    100% {
+        transform: rotate(0.7deg);
+    }
+
+    50% {
+        transform: rotate(1deg) translateX(10px);
+    }
+}

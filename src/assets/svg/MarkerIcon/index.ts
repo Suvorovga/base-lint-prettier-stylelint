@@ -1,0 +1,1 @@
+export { getMarkerIcon } from './MarkerIcon';

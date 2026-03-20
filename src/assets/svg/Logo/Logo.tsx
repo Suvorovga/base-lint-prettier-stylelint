@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import type { FC } from 'react';
 
 import type { LogoProps } from './Logo.interface';
-import styles from './logo.module.css';
+import styles from './Logo.module.css';
 
 export const LogoIcon: FC<LogoProps> = ({ className, color }) => (
     <svg

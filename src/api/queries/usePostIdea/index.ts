@@ -1,0 +1,1 @@
+export { usePostIdea } from './usePostIdea';

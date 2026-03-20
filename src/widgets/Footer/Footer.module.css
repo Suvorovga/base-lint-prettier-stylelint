@@ -1,0 +1,122 @@
+.footer {
+    background-color: var(--primary-color);
+}
+
+.mail__title {
+    display: inline-block;
+    width: 100%;
+    color: var(--primary-color);
+    font-size: 6vw;
+    font-weight: 900;
+    line-height: 0.8;
+    text-align: center;
+    transform: translateY(7px);
+}
+
+.footer__container {
+    display: flex;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: white;
+}
+
+.privacy__link {
+    font-size: 12px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.privacy__link:hover {
+    text-decoration: underline;
+}
+
+.footer__container_top {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.footer__container_bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: white;
+}
+
+.footer__container_left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer__container_right {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.title {
+    font-weight: 700;
+}
+
+.description {
+    transition: all 0.3s ease-in-out;
+}
+
+.description:hover {
+    text-decoration: underline;
+}
+
+.mail__description {
+    display: inline-block;
+    width: 100%;
+    font-size: 1.5vw;
+    line-height: 1;
+    text-align: center;
+    transform: translateY(12px);
+}
+
+@media (width <= 1280px) {
+    .footer__container {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .footer__container_right {
+        font-size: 12px;
+    }
+}
+
+@media (width <= 768px) {
+    .footer__container_top {
+        gap: 24px;
+    }
+
+    .footer__container_right {
+        font-size: 10px;
+    }
+
+    .footer__container_left {
+        gap: 0;
+    }
+}
+
+@media (width <= 480px) {
+    .footer__container_top {
+        flex-direction: column;
+    }
+
+    .footer__container_right {
+        align-items: center;
+    }
+}
